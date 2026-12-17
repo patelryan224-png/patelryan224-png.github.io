@@ -76,7 +76,10 @@ article{padding:22px}
 <article><small>Lab 06 &nbsp; / &nbsp; Analysis</small><h3>Stock portfolio analysis</h3>
 <p>I used a table of stock holdings to compare gains across companies. I put the results into slides so readers could compare the size of a position with its performance.</p>
 <b>CSV · Codex · PowerPoint</b>
-<details><summary>Compare two returns</summary>A $1,000 position gaining 10% earns $100. A $200 position gaining 25% earns $50. The smaller position grew faster, but contributed fewer dollars.</details></article>
+<details><summary>Compare two returns</summary>A $1,000 position gaining 10% earns $100. A $200 position gaining 25% earns $50. The smaller position grew faster, but contributed fewer dollars.
+<p><label for="amount">Try your own starting amount ($)</label>
+<input id="amount" type="number" min="0" max="1000000000" step="any" value="1000" style="width:100%;padding:8px;font:inherit">
+<output for="amount" aria-live="polite"></output></p></details></article>
 <article><small>Lab 08 &nbsp; / &nbsp; Web design</small><h3>Personal portfolio</h3>
 <p>I built this single-page site to give each project a short introduction. Testing it on a narrow screen helped me decide when the project cards should stack.</p>
 <b>HTML · CSS · JavaScript</b>
@@ -115,5 +118,15 @@ function highlight(){
 }
 ['scroll','resize','load'].forEach(event=>addEventListener(event,highlight));
 highlight();
+const amount=document.querySelector('#amount');
+const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function compare(){
+ const n=amount.valueAsNumber;
+ document.querySelector('output').textContent=Number.isFinite(n)&&amount.validity.valid
+  ? 'Gain at 10%: '+dollars.format(n*.1)+' · At 25%: '+dollars.format(n*.25)
+  : 'Enter an amount from $0 to $1 billion.';
+}
+amount.addEventListener('input',compare);
+compare();
 </script>
 </body></html>
